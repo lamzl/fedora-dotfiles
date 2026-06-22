@@ -1,0 +1,75 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "spacing": 6,
+    "margin-top": 6,
+    "margin-left": 12,
+    "margin-right": 12,
+    "reload_style_on_change": true,
+    
+    "modules-left": ["hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["tray", "custom/updates", "pulseaudio", "battery"],
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format-icons": {
+            "default": "",
+            "active": "",
+            "urgent": ""
+        },
+        "persistent-workspaces": {
+            "*": [ 1, 2, 3, 4, 5 ]
+        }
+    },
+    
+    "hyprland/window": {
+        "format": "  {title}",
+        "max-length": 50,
+        "separate-outputs": true
+    },
+    
+    "clock": {
+        "format": "  {:%H:%M     %a, %d %b}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+    
+    "custom/updates": {
+        "format": "  {}",
+        "interval": 3600,
+        "exec": "dnf check-update -q | awk '/^[a-zA-Z0-9]/ {count++} END {print count}'",
+        "exec-if": "exit 0",
+        "on-click": "kitty sh -c 'sudo dnf upgrade --refresh; echo Done; read'",
+        "tooltip": false
+    },
+    
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  Muted",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5,
+        "tooltip": false
+    },
+    
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "format-plugged": "  {capacity}%",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+    
+    "tray": {
+        "icon-size": 16,
+        "spacing": 12
+    }
+}

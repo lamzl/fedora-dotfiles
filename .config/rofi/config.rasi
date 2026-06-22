@@ -1,0 +1,131 @@
+configuration {
+    modi:                       "drun,run";
+    show-icons:                 true;
+    icon-theme:                 "Papirus";
+    display-drun:               "APPS";
+    drun-display-format:        "{name}";
+
+    /* --- THE TOGGLE EDGE FIX --- */
+    kb-mode-next:               "";             /* Unbinds Alt+F from shifting tabs internally */
+    kb-cancel:                  "Escape,Alt+F"; /* Forces Alt+F to close the window instantly */
+}
+
+* {
+    /* Grounded backdrop: bumped up to 0.95 opacity for solid readability */
+    bg:          rgba(11, 11, 18, 0.95);   
+    fg:          #ffffff;
+    accent:      #00ffff;                  /* Neon Cyan */
+    magenta:     #ff00ff;                  /* Neon Magenta highlight */
+}
+
+window {
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    width:                       500px;
+    x-offset:                    0px;
+    y-offset:                    0px;
+
+    enabled:                     true;
+    border:                      2px solid;
+    border-color:                @accent;
+    border-radius:               12px;
+    background-color:            @bg;
+    cursor:                      "default";
+}
+
+mainbox {
+    enabled:                     true;
+    spacing:                     10px;
+    padding:                     20px;
+    background-color:            transparent;
+    children:                    [ "inputbar", "listview" ];
+}
+
+inputbar {
+    enabled:                     true;
+    spacing:                     10px;
+    margin:                      0px;
+    padding:                     10px;
+    border:                      1px solid;
+    border-color:                @magenta;
+    border-radius:               8px;
+    background-color:            rgba(255, 255, 255, 0.03);
+    text-color:                  @fg;
+    children:                    [ "prompt", "entry" ];
+}
+
+prompt {
+    enabled:                     true;
+    background-color:            transparent;
+    text-color:                  @magenta;
+    font:                        "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    enabled:                     true;
+    background-color:            transparent;
+    text-color:                  @fg;
+    cursor:                      "text";
+    placeholder:                 "Search applications...";
+    placeholder-color:           rgba(255, 255, 255, 0.3);
+}
+
+listview {
+    enabled:                     true;
+    columns:                     1;
+    lines:                       6;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    fixed-height:                true;
+    fixed-columns:               true;
+    
+    spacing:                     5px;
+    margin:                      0px;
+    padding:                     0px;
+    background-color:            transparent;
+    text-color:                  @fg;
+    cursor:                      "default";
+}
+
+element {
+    enabled:                     true;
+    spacing:                     10px;
+    margin:                      0px;
+    padding:                     8px;
+    border-radius:               6px;
+    background-color:            transparent;
+    text-color:                  @fg;
+    cursor:                      "pointer";
+}
+
+element normal.normal {
+    background-color:            transparent;
+    text-color:                  @fg;
+}
+
+element selected.normal {
+    background-color:            rgba(0, 255, 255, 0.15);
+    text-color:                  @accent;
+    border:                      1px solid;
+    border-color:                @accent;
+}
+
+element-icon {
+    background-color:            transparent;
+    text-color:                  inherit;
+    size:                        24px;
+    cursor:                      inherit;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}
